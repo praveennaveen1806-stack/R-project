@@ -1,0 +1,31 @@
+# Install package (run once)
+install.packages("rpart")
+
+# Load library
+library(rpart)
+
+# Load built-in cancer dataset
+install.packages("mlbench")
+library(mlbench)
+data(BreastCancer)
+
+# Remove missing values
+data <- na.omit(BreastCancer)
+
+# Convert target variable to factor
+data$Class <- as.factor(data$Class)
+
+# Remove ID column
+data <- data[ , -1]
+
+# Build Decision Tree model
+model <- rpart(Class ~ ., data = data, method = "class")
+
+# Print model
+print(model)
+
+# Make predictions
+pred <- predict(model, data, type = "class")
+
+# Show confusion matrix
+table(pred, data$Class)
